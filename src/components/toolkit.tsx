@@ -4,10 +4,11 @@ import Image from "next/image";
 import { Braces, Cloud, GitBranch, Server, Workflow } from "lucide-react";
 import { useState } from "react";
 import type { Focus, TechnologyGroup } from "@/content/portfolio";
+import { SkillOrbits } from "./skill-orbits";
 
 const focusIcons = { backend: Server, devops: Workflow, cloud: Cloud, "open-source": GitBranch } satisfies Record<Focus["id"], typeof Server>;
 
-export function Toolkit({ focus, technologyGroups }: { focus: readonly Focus[]; technologyGroups: readonly TechnologyGroup[] }) {
+export function Toolkit({ focus, technologyGroups, still }: { focus: readonly Focus[]; technologyGroups: readonly TechnologyGroup[]; still: string | null }) {
   const groups = technologyGroups.filter(({ technologies }) => technologies.length > 0);
   const [groupId, setGroupId] = useState(groups[0]?.id);
   const [selectedId, setSelectedId] = useState(groups[0]?.technologies[0]?.id ?? focus[0]?.id);
@@ -17,7 +18,12 @@ export function Toolkit({ focus, technologyGroups }: { focus: readonly Focus[]; 
   if (!selected) return null;
 
   return (
-    <div className="toolkit-explorer">
+    <div className="toolkit-content">
+      {!!groups.length && <SkillOrbits groups={groups} still={still} active={selected.id} onSelect={({ id, group }) => {
+        setGroupId(group);
+        setSelectedId(id);
+      }} />}
+      <div className="toolkit-explorer">
       {groups.length > 0 && (
         <div className="toolkit-filters" role="group" aria-label="Technology categories">
           {groups.map(({ id, name, technologies }) => (
@@ -45,13 +51,14 @@ export function Toolkit({ focus, technologyGroups }: { focus: readonly Focus[]; 
             );
           })}
         </div>
-        <div className="toolkit-detail" aria-live="polite" aria-atomic="true">
+        <div className="toolkit-detail" id="technology-detail" aria-live="polite" aria-atomic="true">
           <div key={selected.id} className="detail-content">
             <p className="eyebrow">{group?.name ?? "Area of interest"}</p>
             <h3>{selected.name}</h3>
             <p>{selected.description}</p>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

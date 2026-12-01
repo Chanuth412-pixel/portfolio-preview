@@ -1,7 +1,6 @@
 import { ChevronDown, GitMerge, GitPullRequest, GitPullRequestClosed } from "lucide-react";
 import { portfolio, type PullRequest } from "@/content/portfolio";
-import { Architecture } from "./architecture";
-import { Reveal } from "./reveal";
+import { ProjectGallery } from "./project-gallery";
 
 const statuses = {
   merged: { label: "Merged", icon: GitMerge },
@@ -59,38 +58,7 @@ export function Projects() {
           <p className="eyebrow section-label">Projects</p>
           <h2 id="projects-title">Engineering <em>projects.</em></h2>
         </div>
-        {projects.length ? (
-          <div className="project-list">
-            {projects.map((project, index) => (
-              <Reveal key={project.id}>
-                <article className="project">
-                  <div className="project-intro">
-                    <p className="eyebrow project-context">{project.context}</p>
-                    <h3>{project.name}</h3>
-                    <p>{project.summary}</p>
-                    {project.technologies.length > 0 && <ul className="project-technologies" aria-label="Technologies">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>}
-                    {(project.repositoryUrl || project.demoUrl || project.article) && <div className="project-links">
-                      {project.repositoryUrl && <a className="text-link" href={project.repositoryUrl}>Repository<span className="sr-only"> for {project.name}</span></a>}
-                      {project.demoUrl && <a className="text-link" href={project.demoUrl}>Live site<span className="sr-only"> for {project.name}</span></a>}
-                      {project.article && <a className="text-link" href={project.article.url}>{project.article.label}</a>}
-                    </div>}
-                  </div>
-                  <details className="project-detail" open={index === 0}>
-                    <summary>Engineering notes<span className="sr-only"> for {project.name}</span><ChevronDown size={18} aria-hidden="true" /></summary>
-                    <div className="project-body">
-                      <dl>
-                        <div><dt>Problem</dt><dd>{project.problem}</dd></div>
-                        <div><dt>Implementation</dt><dd>{project.implementation}</dd></div>
-                        {project.decisions.length > 0 && <div><dt>Engineering decisions</dt><dd><ul>{project.decisions.map((decision) => <li key={decision}>{decision}</li>)}</ul></dd></div>}
-                      </dl>
-                      {project.architecture && <Architecture diagram={project.architecture} />}
-                    </div>
-                  </details>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        ) : <p className="project-empty">Project write-ups are pending.</p>}
+        {projects.length ? <ProjectGallery projects={projects} /> : <p className="project-empty">Project write-ups are pending.</p>}
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Pause, Play } from "lucide-react";
+import { ArrowDownRight, ChevronDown, Download, Pause, Play } from "lucide-react";
 import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
 import { Character } from "@/components/character";
@@ -83,6 +83,22 @@ function LocalTime() {
   return <span className="hero-clock">{time && <time>{time}</time>} SLST</span>;
 }
 
+function ProjectBadge() {
+  return (
+    <a className="hero-badge" href="#projects" aria-label="Explore selected projects">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <path id="hero-badge-circle" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0" />
+        </defs>
+        <text>
+          <textPath href="#hero-badge-circle">BACKEND SYSTEMS · CLOUD · OPEN SOURCE · </textPath>
+        </text>
+      </svg>
+      <span><ArrowDownRight size={18} aria-hidden="true" /></span>
+    </a>
+  );
+}
+
 export function Hero({ name, roles, subtitle, description, institution, character, resume }: HeroProps) {
   const section = useRef<HTMLElement>(null);
   const turn = useRef<HTMLDivElement>(null);
@@ -152,6 +168,7 @@ export function Hero({ name, roles, subtitle, description, institution, characte
             ))}
           </span>
         </motion.h1>
+        <ProjectBadge />
         <motion.div className="hero-copy hero-shift" style={{ y: reduced ? 0 : textDrift }}>
           <p className="hero-description hero-enter">{description}</p>
           <div className="hero-actions hero-enter">
@@ -170,7 +187,10 @@ export function Hero({ name, roles, subtitle, description, institution, characte
         )}
       </div>
       <div className="hero-footer">
-        <a href="#about"><span aria-hidden="true" />Scroll to explore</a>
+        <a href="#about">
+          <span className="hero-scroll-badge" aria-hidden="true"><ChevronDown size={18} /></span>
+          Scroll to explore
+        </a>
         <span className="hero-study">{institution}</span>
         <LocalTime />
       </div>

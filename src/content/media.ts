@@ -8,6 +8,7 @@ const assetFiles = {
   "hero-idle-packed.mp4": ["character/hero-idle-packed.mp4"],
   "hero-entrance-poster.webp": ["character/hero-entrance-poster.webp"],
   "hero-idle-poster.webp": ["character/hero-idle-poster.webp"],
+  "hero-orbit.webp": ["character/hero-orbit.webp"],
   "portrait.webp": ["character/portrait.webp"],
   "portrait.jpg": ["character/portrait.jpg"],
   "resume.pdf": ["resume.pdf"],
@@ -29,7 +30,7 @@ function mediaUrl(name: AssetName) {
   return file ? `${basePath}/${file}` : null;
 }
 
-export function getPortfolioMedia(): { character: CharacterMedia | null; portrait: string | null; resume: string | null } {
+export function getPortfolioMedia(): { character: CharacterMedia | null; orbitPortrait: string | null; portrait: string | null; resume: string | null } {
   const still = mediaUrl("hero-idle-poster.webp");
   const entrance = { alpha: mediaUrl("hero-entrance.webm"), packed: mediaUrl("hero-entrance-packed.mp4") };
   const poster = mediaUrl("hero-entrance-poster.webp");
@@ -41,6 +42,7 @@ export function getPortfolioMedia(): { character: CharacterMedia | null; portrai
       entranceSpeed: 1.25,
       idle: { alpha: mediaUrl("hero-idle.webm"), packed: mediaUrl("hero-idle-packed.mp4") },
     } : null,
+    orbitPortrait: mediaUrl("hero-orbit.webp") ?? still,
     portrait: mediaUrl("portrait.webp") ?? mediaUrl("portrait.jpg"),
     resume: mediaUrl("resume.pdf"),
   };
