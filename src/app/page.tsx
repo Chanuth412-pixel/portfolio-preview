@@ -1,8 +1,8 @@
-import { ArrowDown, Download } from "lucide-react";
-import { Character } from "@/components/character";
 import { CopyEmail } from "@/components/contact";
+import { Hero } from "@/components/hero";
 import { IdCard } from "@/components/id-card";
 import { Navigation } from "@/components/navigation";
+import { PullCord } from "@/components/pull-cord";
 import { Reveal } from "@/components/reveal";
 import { Toolkit } from "@/components/toolkit";
 import { Contributions, Projects } from "@/components/work";
@@ -16,29 +16,18 @@ export default function Home() {
 
   return (
     <>
-      <Navigation mark={identity.mark} name={identity.name} />
+      <Navigation mark={identity.mark} name={identity.name} email={contact.email} />
+      <PullCord />
       <main id="main" tabIndex={-1}>
-        <section className="hero" id="home" aria-labelledby="hero-title">
-          <div className="shell hero-inner">
-            <div className="hero-copy">
-              <p className="eyebrow hero-eyebrow hero-enter"><span />{identity.role}</p>
-              <h1 id="hero-title">
-                <span className="hero-title-line hero-enter">{hero.title}</span>{" "}
-                <em className="hero-title-accent hero-enter">{hero.accent}</em>
-              </h1>
-              <p className="hero-description hero-enter">{hero.description}</p>
-              <div className="hero-actions hero-enter">
-                <a className="button button-primary" href="#projects">Explore projects</a>
-                {resume && <a className="button button-secondary" href={resume} download><Download size={17} aria-hidden="true" /> Résumé</a>}
-                <a className="button button-text" href="#contact">Get in touch</a>
-              </div>
-            </div>
-            <div className="hero-visual">{character && <Character media={character} name={identity.name} />}</div>
-            <div className="hero-footer">
-              <a href="#about"><ArrowDown size={16} aria-hidden="true" /> About me</a>
-            </div>
-          </div>
-        </section>
+        <Hero
+          name={identity.name}
+          roles={[identity.role, ...focus.map(({ name }) => name)]}
+          subtitle={`${hero.title} ${hero.accent}`}
+          description={hero.description}
+          institution={timeline.find(({ kind }) => kind === "Education")?.organization}
+          character={character}
+          resume={resume}
+        />
 
         <section className="section about-section" id="about" aria-labelledby="about-title" tabIndex={-1}>
           <div className="shell about-layout">

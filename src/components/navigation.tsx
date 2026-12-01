@@ -1,9 +1,9 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const links = [
+  { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "toolkit", label: "Toolkit" },
   { id: "open-source", label: "Open Source" },
@@ -12,7 +12,7 @@ const links = [
   { id: "contact", label: "Contact" },
 ];
 
-export function Navigation({ mark, name }: { mark: string; name: string | null }) {
+export function Navigation({ mark, name, email }: { mark: string; name: string | null; email: string | null }) {
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -20,8 +20,7 @@ export function Navigation({ mark, name }: { mark: string; name: string | null }
   const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const hero = document.getElementById("home");
-    const sections = ["home", ...links.map(({ id }) => id)].flatMap((id) => {
+    const sections = links.flatMap(({ id }) => {
       const section = document.getElementById(id);
       return section ? [section] : [];
     });
@@ -33,9 +32,7 @@ export function Navigation({ mark, name }: { mark: string; name: string | null }
       const visible = sections.findLast((section) => section.getBoundingClientRect().top <= marker);
       setActive((ratio >= 0.995 ? sections.at(-1) : visible)?.id ?? "home");
       if (progress.current) progress.current.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
-      if (hero && header.current) {
-        header.current.dataset.studio = String(hero.getBoundingClientRect().bottom > header.current.offsetHeight);
-      }
+      if (header.current) header.current.dataset.compact = String(window.scrollY > 60);
     }
     function schedule() {
       cancelAnimationFrame(frame);
@@ -56,7 +53,7 @@ export function Navigation({ mark, name }: { mark: string; name: string | null }
 
   useEffect(() => {
     if (!menuOpen) return;
-    const desktop = window.matchMedia("(min-width: 800px)");
+    const desktop = window.matchMedia("(min-width: 768px)");
     function dismiss(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       setMenuOpen(false);
@@ -79,26 +76,34 @@ export function Navigation({ mark, name }: { mark: string; name: string | null }
   }, [menuOpen]);
 
   return (
-    <header className="site-header" data-studio="true" ref={header} onBlur={(event) => {
+    <header className="site-header" data-menu-open={menuOpen} ref={header} onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
     }}>
       <a className="skip-link" href="#main">Skip to content</a>
-      <div className="shell header-inner">
-        <a className="brand" href="#home" onClick={() => setMenuOpen(false)} aria-label={`${name ?? "Engineering Portfolio"} home`}>
-          <span className="brand-mark" aria-hidden="true">{mark}</span>
+      <div className="header-inner">
+        <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
+          <span className="brand-mark">{mark}</span>{" "}
           <span className="brand-name">{name ?? "Engineering Portfolio"}</span>
+          <span className="sr-only"> home</span>
         </a>
-        <button ref={toggle} type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
-          <span className="sr-only">{menuOpen ? "Close navigation" : "Open navigation"}</span>
+        <button ref={toggle} type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen(!menuOpen)}>
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
         </button>
         <nav className="site-nav" id="site-navigation" aria-label="Main navigation" data-open={menuOpen}>
-          {links.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => {
-              if (menuOpen) document.getElementById(id)?.focus({ preventScroll: true });
-              setMenuOpen(false);
-            }}>{label}</a>
-          ))}
+          <ul>
+            {links.map(({ id, label }) => (
+              <li key={id}>
+                <a href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => {
+                  if (menuOpen) document.getElementById(id)?.focus({ preventScroll: true });
+                  setMenuOpen(false);
+                }}>
+                  <span className="nav-label"><span>{label}</span><span aria-hidden="true">{label}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {email && <a className="nav-email" href={`mailto:${email}`}>{email}</a>}
         </nav>
       </div>
       <div className="scroll-progress" ref={progress} aria-hidden="true" />

@@ -2,12 +2,12 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 const assetFiles = {
-  "entrance-optimized.mp4": ["character/entrance-optimized.mp4"],
-  "idle-loop-optimized.mp4": ["character/idle-loop-optimized.mp4"],
-  "entrance-poster.jpg": ["character/entrance-poster.jpg"],
-  "idle-poster.jpg": ["character/idle-poster.jpg"],
-  "character-still.webp": ["character/character-still.webp"],
-  "character.png": ["character/character.png"],
+  "hero-entrance.webm": ["character/hero-entrance.webm"],
+  "hero-idle.webm": ["character/hero-idle.webm"],
+  "hero-entrance-packed.mp4": ["character/hero-entrance-packed.mp4"],
+  "hero-idle-packed.mp4": ["character/hero-idle-packed.mp4"],
+  "hero-entrance-poster.webp": ["character/hero-entrance-poster.webp"],
+  "hero-idle-poster.webp": ["character/hero-idle-poster.webp"],
   "portrait.webp": ["character/portrait.webp"],
   "portrait.jpg": ["character/portrait.jpg"],
   "resume.pdf": ["resume.pdf"],
@@ -18,10 +18,9 @@ type AssetName = keyof typeof assetFiles;
 export type CharacterMedia = {
   poster: string | null;
   still: string | null;
-  entrance: string | null;
+  entrance: { alpha: string | null; packed: string | null };
   entranceSpeed: number;
-  idle: string | null;
-  idlePoster: string | null;
+  idle: { alpha: string | null; packed: string | null };
 };
 
 function mediaUrl(name: AssetName) {
@@ -31,17 +30,16 @@ function mediaUrl(name: AssetName) {
 }
 
 export function getPortfolioMedia(): { character: CharacterMedia | null; portrait: string | null; resume: string | null } {
-  const still = mediaUrl("character-still.webp") ?? mediaUrl("character.png");
-  const entrance = mediaUrl("entrance-optimized.mp4");
-  const poster = mediaUrl("entrance-poster.jpg");
+  const still = mediaUrl("hero-idle-poster.webp");
+  const entrance = { alpha: mediaUrl("hero-entrance.webm"), packed: mediaUrl("hero-entrance-packed.mp4") };
+  const poster = mediaUrl("hero-entrance-poster.webp");
   return {
-    character: entrance || still || poster ? {
+    character: entrance.alpha || entrance.packed || still || poster ? {
       still,
       poster,
       entrance,
       entranceSpeed: 1.25,
-      idle: mediaUrl("idle-loop-optimized.mp4"),
-      idlePoster: mediaUrl("idle-poster.jpg"),
+      idle: { alpha: mediaUrl("hero-idle.webm"), packed: mediaUrl("hero-idle-packed.mp4") },
     } : null,
     portrait: mediaUrl("portrait.webp") ?? mediaUrl("portrait.jpg"),
     resume: mediaUrl("resume.pdf"),

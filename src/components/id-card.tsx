@@ -21,7 +21,6 @@ export function IdCard({ portrait, identity, focus }: { portrait: string | null;
         <button
           className="id-card"
           type="button"
-          aria-label="Flip developer ID"
           aria-pressed={flipped}
           aria-describedby="id-card-description"
           data-flipped={flipped}
