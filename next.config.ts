@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const basePath = process.env.NODE_ENV === "production" ? "/port" : "";
+const basePath = process.env.NODE_ENV === "production" ? "/portfolio-preview" : "";
 
 const nextConfig: NextConfig = {
   output: "export",
